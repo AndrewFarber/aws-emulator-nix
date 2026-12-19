@@ -1,0 +1,12 @@
+{
+  "aarch64-linux": {
+    "sha256": "dc3859eb15fd0e096d62aca22313fae4bf10029271760c179acf1983199d3ba7",
+    "url": "https://downloads.aws.com/aws-emulator/packages/aws-emulator/LTS/aws-emulator_1.0.1325-1_arm64.deb",
+    "version": "1.0.1325"
+  },
+  "x86_64-linux": {
+    "sha256": "01af4dcab54fc57703fca15baa13251d7c5e7552e8309905ea9f90a16d139a41",
+    "url": "https://downloads.aws.com/aws-emulator/packages/aws-emulator/LTS/aws-emulator_1.0.1325-1_amd64.deb",
+    "version": "1.0.1325"
+  }
+}
