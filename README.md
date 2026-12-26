@@ -92,9 +92,12 @@ and signs each package with GPG (a detached `.sig` next to it).
 
 ## Updates
 
-`.github/workflows/update.yml` runs on Tuesdays and Thursdays. AWS releases
-several times a day; following each one would mean a new 1.4 GB store path
-just as often.
+`.github/workflows/update.yml` runs daily at 06:00 UTC. AWS releases several
+times a day, so each run picks up the newest release and skips the ones in
+between. As a flake input, it's pinned in your `flake.lock`: you only download
+a new version (and get a new 1.4 GB store path) when you update that input.
+Unpinned `nix run github:AndrewFarber/aws-emulator-nix` follows `main`, so it
+can fetch a new version each day.
 
 1. `.github/update-sources.sh` reads `versions.json` and picks the newest LTS
    release. The manifest lists four-part versions (`1.0.1325.1`) for
@@ -119,8 +122,9 @@ just as often.
    combination was never built), and the next run starts over. The workflow
    only runs from `main`.
 
-`.github/workflows/update-lock.yml` does the same weekly with
-`nix flake update nixpkgs` for `flake.lock`.
+`.github/workflows/update-lock.yml` does the same weekly (Mondays at 18:00
+UTC, away from the daily 06:00 run) with `nix flake update nixpkgs` for
+`flake.lock`.
 
 To update locally instead: `just update` (AWS Emulator) or `just update-lock`
 (nixpkgs), then `just build`.
