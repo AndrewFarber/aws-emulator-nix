@@ -5,7 +5,10 @@ name: update-lock
 
 on:
   schedule:
-    - cron: "0 7 * * 1"
+    # Mondays at 18:00, well clear of update.yml's daily 06:00 run. If update
+    # pushed while this run waited in the shared concurrency group, the commit
+    # job would see main moved and skip the bump.
+    - cron: "0 18 * * 1"
   workflow_dispatch:
 
 permissions:

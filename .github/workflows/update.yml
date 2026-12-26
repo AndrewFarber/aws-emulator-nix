@@ -1,10 +1,11 @@
 name: update
 
 on:
-  # Tuesdays and Thursdays. AWS releases several times a day; each bump is a
-  # new 1.4 GB store path, so this follows them at a slower pace.
+  # Daily. AWS releases several times a day; this picks up the newest each
+  # morning. A flake input pinned in flake.lock only moves when its user
+  # updates it; unpinned `nix run github:...` follows main and so changes daily.
   schedule:
-    - cron: "0 6 * * 2,4"
+    - cron: "0 6 * * *"
   workflow_dispatch:
 
 permissions:
